@@ -1,0 +1,1289 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية الملط رياضيات | امتحان الفيزياء التفاعلي 2026</title>
+  <style>
+    :root {
+      --bg-deep: #060b19;
+      --bg-navy: #0b1429;
+      --card-bg: rgba(15, 23, 42, 0.72);
+      --card-border: rgba(255, 215, 0, 0.22);
+      --gold: #ffd700;
+      --gold-soft: #ffca28;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --accent-blue: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 215, 0, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.1), transparent 38%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 55%, #070d1e 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.75;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* ===== Glassmorphism Header ===== */
+    header {
+      background: rgba(11, 20, 41, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px 22px 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .academy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(255, 202, 40, 0.08));
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    h1 {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .clock-box {
+      direction: ltr;
+      font-family: "Courier New", Consolas, monospace;
+      background: rgba(6, 11, 25, 0.85);
+      border: 1px solid rgba(255, 215, 0, 0.38);
+      border-radius: 14px;
+      padding: 10px 16px;
+      color: var(--gold);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.12);
+      white-space: nowrap;
+    }
+
+    /* ===== Marquee Ticker ===== */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 12px;
+      padding: 8px 0;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: marqueeMove 32s linear infinite;
+      font-size: 0.9rem;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* ===== Stats Dashboard ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 0, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ===== Controls & Filter Bar ===== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-filter {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-filter.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: #0b1120;
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.28);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: #0b1120;
+      box-shadow: 0 6px 18px rgba(255, 215, 0, 0.22);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--gold);
+      border-color: rgba(255, 215, 0, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    .btn-check {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+      padding: 8px 16px;
+    }
+
+    .btn-check:hover {
+      background: rgba(56, 189, 248, 0.26);
+    }
+
+    /* ===== Summary Result Banner ===== */
+    #finalResultBox {
+      display: none;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    #finalResultBox h2 {
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .result-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .result-pill {
+      background: rgba(6, 11, 25, 0.75);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-weight: 700;
+    }
+
+    /* ===== Question Card ===== */
+    .question-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .question-card:hover {
+      border-color: rgba(255, 215, 0, 0.38);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .q-number {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+    }
+
+    .badge-topic {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .badge-mark {
+      border-color: rgba(255, 215, 0, 0.45);
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      line-height: 1.9;
+      margin-bottom: 14px;
+      color: #f1f5f9;
+    }
+
+    /* ===== Strict LTR Math Formatting (Horizontal Fractions & Extended Roots) ===== */
+    .math {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.04em;
+      color: #fff7d6;
+      vertical-align: middle;
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+
+    .math-block {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 11, 25, 0.65);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06rem;
+      color: #fff7d6;
+      overflow-x: auto;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+
+    .frac .num {
+      display: block;
+      padding: 0 6px 2px;
+      border-bottom: 1.6px solid currentColor;
+      text-align: center;
+      width: 100%;
+    }
+
+    .frac .den {
+      display: block;
+      padding: 2px 6px 0;
+      text-align: center;
+      width: 100%;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    .sqrt-sign {
+      font-size: 1.25em;
+      line-height: 1;
+      margin-right: 1px;
+      display: inline-flex;
+      align-items: flex-end;
+      transform: translateY(1px);
+    }
+
+    .radicand {
+      display: inline-flex;
+      align-items: center;
+      border-top: 1.7px solid currentColor;
+      padding: 2px 5px 0 4px;
+      line-height: 1.25;
+    }
+
+    /* ===== MCQ Options ===== */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-label:hover {
+      border-color: rgba(255, 215, 0, 0.55);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--gold);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-key {
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-label.correct-opt {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-label.wrong-opt {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* ===== Essay Textarea ===== */
+    .essay-input {
+      width: 100%;
+      min-height: 110px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      background: rgba(6, 11, 25, 0.78);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .essay-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* ===== Feedback & Solution Box ===== */
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(6, 11, 25, 0.72);
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-status {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-correct { color: var(--success); }
+    .status-wrong { color: var(--danger); }
+    .status-empty { color: var(--warn); }
+
+    .solution-title {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .solution-text {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      line-height: 1.85;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .clock-box {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="academy-badge">⚡ أكاديمية الملط رياضيات</div>
+          <h1>امتحان الفيزياء التفاعلي 2026 - الصف الثاني الثانوي بكالوريا مصر</h1>
+          <div class="subtitle">قسم الهندسة وعلوم الحاسب • نموذج استرشادي شامل وفق مواصفات الورقة الامتحانية (85% اختيار من متعدد + 15% مقالي قصير)</div>
+        </div>
+        <div class="clock-box" id="liveClock" aria-label="الساعة الرقمية">00:00:00 AM</div>
+      </div>
+
+      <div class="marquee-wrap" aria-label="تعليمات الامتحان والثوابت الفيزيائية">
+        <div class="marquee-track">
+          تعليمات الامتحان: يُسمح باستخدام الآلة الحاسبة العلمية غير القابلة للبرمجة • زر "تحقق من الإجابة" يعمل فوراً حتى في حالة عدم اختيار أو إدخال إجابة • الثوابت الفيزيائية:
+          &nbsp;<span dir="ltr">g = 9.8 m/s²</span>&nbsp; | &nbsp;<span dir="ltr">G = 6.67 × 10⁻¹¹ N·m²/kg²</span>&nbsp; | &nbsp;<span dir="ltr">c = 3 × 10⁸ m/s</span>&nbsp; | &nbsp;<span dir="ltr">π = 3.14</span>&nbsp;
+          • مع أطيب التمنيات بالتفوق والنجاح من أكاديمية الملط رياضيات
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Dashboard -->
+    <section class="stats-grid" aria-label="لوحة إحصائيات الامتحان">
+      <div class="stat-card">
+        <div class="stat-label">مؤقت الامتحان</div>
+        <div class="stat-value" id="examTimer">90:00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">عدد الأسئلة الكلي</div>
+        <div class="stat-value" id="totalQuestionsStat">20</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">الأسئلة التي تم حلها</div>
+        <div class="stat-value" id="answeredStat">0 / 20</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">الدرجة الحالية</div>
+        <div class="stat-value" id="scoreStat">0 / 26</div>
+      </div>
+    </section>
+
+    <!-- Controls & Filter Bar -->
+    <section class="controls-bar" aria-label="شريط التصفية والتحكم">
+      <div class="filter-group">
+        <button class="btn btn-filter active" data-filter="all" onclick="filterQuestions('all', this)">الكل (20)</button>
+        <button class="btn btn-filter" data-filter="mcq" onclick="filterQuestions('mcq', this)">اختيار من متعدد MCQ (17)</button>
+        <button class="btn btn-filter" data-filter="essay" onclick="filterQuestions('essay', this)">أسئلة مقالية قصيرة (3)</button>
+      </div>
+      <div class="action-group">
+        <button class="btn btn-gold" onclick="gradeAllExam()">تصحيح الامتحان الكلي وإظهار النتيجة</button>
+        <button class="btn btn-outline" onclick="resetExam()">إعادة الامتحان</button>
+      </div>
+    </section>
+
+    <!-- Final Result Banner -->
+    <section id="finalResultBox" aria-live="polite"></section>
+
+    <!-- Questions Container -->
+    <main id="questionsContainer"></main>
+  </div>
+
+  <script>
+    // ===== Helper Functions for Strict LTR Math Rendering =====
+    const M = (html) => `<span class="math" dir="ltr">${html}</span>`;
+    const MB = (html) => `<div class="math-block" dir="ltr">${html}</div>`;
+    const FRAC = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    const SQRT = (inner) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="radicand">${inner}</span></span>`;
+
+    // ===== Complete 20-Question Physics Exam Bank =====
+    // 17 MCQ (1 mark each = 17 marks) + 3 Essay (3 marks each = 9 marks) => Total = 26 marks
+    const questions = [
+      {
+        id: 1,
+        type: "mcq",
+        topic: "الميكانيكا • متجهات السرعة",
+        marks: 1,
+        question: `يتحرك قارب بسرعة مقدارها ${M("v<sub>1</sub> = 6 m/s")} في اتجاه الشرق عبر نهر يتدفق ماؤه بسرعة ${M("v<sub>2</sub> = 8 m/s")} في اتجاه الشمال. ما مقدار السرعة المحصلة للقارب؟`,
+        options: [
+          { key: "A", html: M("2 m/s") },
+          { key: "B", html: M("10 m/s") },
+          { key: "C", html: M("14 m/s") },
+          { key: "D", html: M("48 m/s") }
+        ],
+        answer: "B",
+        solution: `
+          بما أن اتجاهي السرعة متعامدان (الشرق والشمال)، نحسب المحصلة بنظرية فيثاغورس:
+          ${MB(`v = ${SQRT(`v<sub>1</sub><sup>2</sup> + v<sub>2</sub><sup>2</sup>`)} = ${SQRT(`6<sup>2</sup> + 8<sup>2</sup>`)} = ${SQRT("36 + 64")} = ${SQRT("100")} = 10 m/s`)}
+        `
+      },
+      {
+        id: 2,
+        type: "mcq",
+        topic: "الميكانيكا • السرعة النسبية",
+        marks: 1,
+        question: `تتحرك سيارة ${M("A")} بسرعة ${M("90 km/h")} شرقاً، وتتحرك سيارة ${M("B")} بسرعة ${M("60 km/h")} غرباً. فإن مقدار سرعة السيارة ${M("A")} بالنسبة لمراقب في السيارة ${M("B")} يساوي:`,
+        options: [
+          { key: "A", html: M("30 km/h") },
+          { key: "B", html: M("60 km/h") },
+          { key: "C", html: M("120 km/h") },
+          { key: "D", html: M("150 km/h") }
+        ],
+        answer: "D",
+        solution: `
+          عندما يتحرك الجسمان في اتجاهين متضادين، تُجمع مقداري السرعتين للحصول على السرعة النسبية:
+          ${MB("v<sub>AB</sub> = v<sub>A</sub> + v<sub>B</sub> = 90 + 60 = 150 km/h")}
+        `
+      },
+      {
+        id: 3,
+        type: "mcq",
+        topic: "الميكانيكا • المقذوفات الأفقية",
+        marks: 1,
+        question: `أُطلقت كرة أفقياً بسرعة ابتدائية ${M("v<sub>x</sub> = 15 m/s")} من فوق سطح مبنى ارتفاعه ${M("h = 19.6 m")}. بافتراض ${M("g = 9.8 m/s<sup>2</sup>")}، ما المدى الأفقي الذي تصل إليه الكرة؟`,
+        options: [
+          { key: "A", html: M("15 m") },
+          { key: "B", html: M("20 m") },
+          { key: "C", html: M("30 m") },
+          { key: "D", html: M("45 m") }
+        ],
+        answer: "C",
+        solution: `
+          أولاً نحسب زمن الهبوط من الارتفاع الرأسي:
+          ${MB(`t = ${SQRT(FRAC("2h", "g"))} = ${SQRT(FRAC("2 × 19.6", "9.8"))} = ${SQRT("4")} = 2 s`)}
+          ثم نحسب المدى الأفقي:
+          ${MB("R = v<sub>x</sub> · t = 15 × 2 = 30 m")}
+        `
+      },
+      {
+        id: 4,
+        type: "mcq",
+        topic: "الميكانيكا • المقذوفات بزاوية",
+        marks: 1,
+        question: `قُذف جسم بزاوية ${M("θ = 30°")} مع الأفقي وبسرعة ابتدائية ${M("v<sub>i</sub> = 40 m/s")}. ما أقصى ارتفاع رأسي يصل إليه الجسم؟ (علماً بأن ${M("g = 10 m/s<sup>2</sup>")} و ${M("sin 30° = 0.5")})`,
+        options: [
+          { key: "A", html: M("10 m") },
+          { key: "B", html: M("20 m") },
+          { key: "C", html: M("40 m") },
+          { key: "D", html: M("80 m") }
+        ],
+        answer: "B",
+        solution: `
+          نستخدم قانون أقصى ارتفاع للمقذوف بزاوية:
+          ${MB(`H = ${FRAC("v<sub>i</sub><sup>2</sup> sin<sup>2</sup>θ", "2g")} = ${FRAC("40<sup>2</sup> × (0.5)<sup>2</sup>", "2 × 10")} = ${FRAC("1600 × 0.25", "20")} = ${FRAC("400", "20")} = 20 m`)}
+        `
+      },
+      {
+        id: 5,
+        type: "mcq",
+        topic: "الميكانيكا • عزم القوة والاتزان",
+        marks: 1,
+        question: `أثرت قوة مقدارها ${M("F = 50 N")} عمودياً عند طرف مفتاح ربط طول ذراعه ${M("r = 0.4 m")}. فإن مقدار عزم القوة حول محور الدوران يساوي:`,
+        options: [
+          { key: "A", html: M("10 N·m") },
+          { key: "B", html: M("20 N·m") },
+          { key: "C", html: M("40 N·m") },
+          { key: "D", html: M("125 N·m") }
+        ],
+        answer: "B",
+        solution: `
+          بما أن القوة عمودية فإن ${M("sin 90° = 1")}:
+          ${MB("τ = F · r · sin 90° = 50 × 0.4 × 1 = 20 N·m")}
+        `
+      },
+      {
+        id: 6,
+        type: "mcq",
+        topic: "الميكانيكا • القدرة والكفاءة",
+        marks: 1,
+        question: `محرك كهربائي يبذل شغلاً مفيداً مقداره ${M("W<sub>out</sub> = 2400 J")} خلال زمن ${M("t = 8 s")}، بينما يستهلك طاقة كهربائية قدرها ${M("W<sub>in</sub> = 3000 J")}. فإن كفاءة المحرك وقدرته الخارجة هما على الترتيب:`,
+        options: [
+          { key: "A", html: M("80%, 300 W") },
+          { key: "B", html: M("75%, 300 W") },
+          { key: "C", html: M("80%, 375 W") },
+          { key: "D", html: M("60%, 240 W") }
+        ],
+        answer: "A",
+        solution: `
+          القدرة المفيدة الخارجة والكفاءة:
+          ${MB(`P<sub>out</sub> = ${FRAC("W<sub>out</sub>", "t")} = ${FRAC("2400", "8")} = 300 W`)}
+          ${MB(`η = ${FRAC("W<sub>out</sub>", "W<sub>in</sub>")} × 100% = ${FRAC("2400", "3000")} × 100% = 80%`)}
+        `
+      },
+      {
+        id: 7,
+        type: "mcq",
+        topic: "الميكانيكا • كمية التحرك والدفع",
+        marks: 1,
+        question: `أثرت قوة متوسطة مقدارها ${M("F = 200 N")} على كرة كتلتها ${M("m = 0.5 kg")} ساكنة لمدة ${M("Δt = 0.05 s")}. ما سرعة الكرة بعد زوال القوة مباشرة؟`,
+        options: [
+          { key: "A", html: M("5 m/s") },
+          { key: "B", html: M("10 m/s") },
+          { key: "C", html: M("20 m/s") },
+          { key: "D", html: M("40 m/s") }
+        ],
+        answer: "C",
+        solution: `
+          الدفع يساوي التغير في كمية التحرك:
+          ${MB("F · Δt = m (v<sub>f</sub> - v<sub>i</sub>)")}
+          ${MB(`v<sub>f</sub> = ${FRAC("F · Δt", "m")} = ${FRAC("200 × 0.05", "0.5")} = ${FRAC("10", "0.5")} = 20 m/s`)}
+        `
+      },
+      {
+        id: 8,
+        type: "mcq",
+        topic: "الميكانيكا • حفظ كمية الحركة",
+        marks: 1,
+        question: `يتحرك جسم كتلته ${M("m<sub>1</sub> = 2 kg")} بسرعة ${M("v<sub>1</sub> = 6 m/s")} فيصطدم تصادماً غير مرن تماماً بجسم آخر ساكن كتلته ${M("m<sub>2</sub> = 4 kg")} ويلتحمان معاً. ما سرعتهما المشتركة بعد التصادم؟`,
+        options: [
+          { key: "A", html: M("1 m/s") },
+          { key: "B", html: M("2 m/s") },
+          { key: "C", html: M("3 m/s") },
+          { key: "D", html: M("4 m/s") }
+        ],
+        answer: "B",
+        solution: `
+          من قانون حفظ كمية التحرك:
+          ${MB("m<sub>1</sub> v<sub>1</sub> + m<sub>2</sub> v<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>) v'")}
+          ${MB(`v' = ${FRAC("2 × 6 + 4 × 0", "2 + 4")} = ${FRAC("12", "6")} = 2 m/s`)}
+        `
+      },
+      {
+        id: 9,
+        type: "mcq",
+        topic: "الميكانيكا • الحركة الدائرية المنتظمة",
+        marks: 1,
+        question: `جسم كتلته ${M("m = 2 kg")} يتحرك في مسار دائري أفقي نصف قطره ${M("r = 0.5 m")} بسرعة مماسية ثابتة مقدارها ${M("v = 4 m/s")}. فإن مقدار القوة الجاذبة المركزية المؤثرة عليه يساوي:`,
+        options: [
+          { key: "A", html: M("16 N") },
+          { key: "B", html: M("32 N") },
+          { key: "C", html: M("64 N") },
+          { key: "D", html: M("8 N") }
+        ],
+        answer: "C",
+        solution: `
+          نطبق قانون القوة الجاذبة المركزية:
+          ${MB(`F<sub>c</sub> = ${FRAC("m v<sup>2</sup>", "r")} = ${FRAC("2 × 4<sup>2</sup>", "0.5")} = ${FRAC("32", "0.5")} = 64 N`)}
+        `
+      },
+      {
+        id: 10,
+        type: "mcq",
+        topic: "الميكانيكا • قوانين كبلر والجاذبية",
+        marks: 1,
+        question: `وفقاً لقانون كبلر الثالث، إذا زاد نصف قطر المدار المتوسط لكوكب إلى أربعة أمثال ما كان عليه ${M("(R<sub>2</sub> = 4 R<sub>1</sub>)")}، فإن زمنه الدوري حول الشمس يصبح:`,
+        options: [
+          { key: "A", html: M("2 T<sub>1</sub>") },
+          { key: "B", html: M("4 T<sub>1</sub>") },
+          { key: "C", html: M("8 T<sub>1</sub>") },
+          { key: "D", html: M("16 T<sub>1</sub>") }
+        ],
+        answer: "C",
+        solution: `
+          من قانون كبلر الثالث:
+          ${MB(`${FRAC("T<sub>2</sub><sup>2</sup>", "T<sub>1</sub><sup>2</sup>")} = ${FRAC("R<sub>2</sub><sup>3</sup>", "R<sub>1</sub><sup>3</sup>")} = 4<sup>3</sup> = 64`)}
+          بأخذ الجذر التربيعي للطرفين:
+          ${MB(`T<sub>2</sub> = ${SQRT("64")} · T<sub>1</sub> = 8 T<sub>1</sub>`)}
+        `
+      },
+      {
+        id: 11,
+        type: "mcq",
+        topic: "الموجات • البندول البسيط",
+        marks: 1,
+        question: `بندول بسيط طول خيطه ${M("L = 0.98 m")} في مكان عجلة الجاذبية فيه ${M("g = 9.8 m/s<sup>2</sup>")}. ما الزمن الدوري للبندول؟`,
+        options: [
+          { key: "A", html: M("0.2π s") },
+          { key: "B", html: M("0.63 s") },
+          { key: "C", html: M("1.99 s") },
+          { key: "D", html: M("3.14 s") }
+        ],
+        answer: "C",
+        solution: `
+          نستخدم قانون الزمن الدوري للبندول البسيط:
+          ${MB(`T = 2π ${SQRT(FRAC("L", "g"))} = 2 × 3.14 × ${SQRT(FRAC("0.98", "9.8"))} = 6.28 × ${SQRT("0.1")} ≈ 1.99 s`)}
+        `
+      },
+      {
+        id: 12,
+        type: "mcq",
+        topic: "الموجات • البندول الزنبركي",
+        marks: 1,
+        question: `كتلة مقدارها ${M("m = 0.5 kg")} معلقة في زنبرك ثابت مرونته ${M("k = 50 N/m")}. فإن التردد الزاوي ${M("ω")} للحركة التوافقية البسيطة يساوي:`,
+        options: [
+          { key: "A", html: M("5 rad/s") },
+          { key: "B", html: M("10 rad/s") },
+          { key: "C", html: M("25 rad/s") },
+          { key: "D", html: M("100 rad/s") }
+        ],
+        answer: "B",
+        solution: `
+          التردد الزاوي للبندول الزنبركي يُعطى بالعلاقة:
+          ${MB(`ω = ${SQRT(FRAC("k", "m"))} = ${SQRT(FRAC("50", "0.5"))} = ${SQRT("100")} = 10 rad/s`)}
+        `
+      },
+      {
+        id: 13,
+        type: "mcq",
+        topic: "الموجات • الموجات الموقوفة",
+        marks: 1,
+        question: `وتر طوله ${M("L = 1.2 m")} يهتز على هيئة موجة موقوفة مكونة من ${M("3")} قطاعات (بطون). فإن الطول الموجي ${M("λ")} للموجة الموقوفة يساوي:`,
+        options: [
+          { key: "A", html: M("0.4 m") },
+          { key: "B", html: M("0.6 m") },
+          { key: "C", html: M("0.8 m") },
+          { key: "D", html: M("1.2 m") }
+        ],
+        answer: "C",
+        solution: `
+          في الموجات الموقوفة يكون عدد القطاعات ${M("n = 3")}:
+          ${MB(`λ = ${FRAC("2L", "n")} = ${FRAC("2 × 1.2", "3")} = ${FRAC("2.4", "3")} = 0.8 m`)}
+        `
+      },
+      {
+        id: 14,
+        type: "mcq",
+        topic: "الصوت • تأثير دوبلر",
+        marks: 1,
+        question: `مصدر صوت تردده ${M("f<sub>s</sub> = 320 Hz")} يقترب بسرعة ${M("v<sub>s</sub> = 20 m/s")} من مراقب ساكن. إذا كانت سرعة الصوت في الهواء ${M("v = 340 m/s")}، فإن التردد الظاهري الذي يسمعه المراقب يساوي:`,
+        options: [
+          { key: "A", html: M("300 Hz") },
+          { key: "B", html: M("320 Hz") },
+          { key: "C", html: M("340 Hz") },
+          { key: "D", html: M("360 Hz") }
+        ],
+        answer: "C",
+        solution: `
+          عند اقتراب المصدر من مراقب ساكن نستخدم إشارة سالبة في المقام:
+          ${MB(`f' = f<sub>s</sub> ${FRAC("v", "v - v<sub>s</sub>")} = 320 × ${FRAC("340", "340 - 20")} = 320 × ${FRAC("340", "320")} = 340 Hz`)}
+        `
+      },
+      {
+        id: 15,
+        type: "mcq",
+        topic: "البصريات • الانعكاس الكلي والزاوية الحرجة",
+        marks: 1,
+        question: `إذا كان معامل الانكسار المطلق لوسط شفاف هو ${M("n = " + SQRT("2"))}، فإن الزاوية الحرجة ${M("θ<sub>c</sub>")} لهذا الوسط مع الهواء تساوي:`,
+        options: [
+          { key: "A", html: M("30°") },
+          { key: "B", html: M("45°") },
+          { key: "C", html: M("60°") },
+          { key: "D", html: M("90°") }
+        ],
+        answer: "B",
+        solution: `
+          من قانون الزاوية الحرجة:
+          ${MB(`sin θ<sub>c</sub> = ${FRAC("1", "n")} = ${FRAC("1", SQRT("2"))} ⇒ θ<sub>c</sub> = 45°`)}
+        `
+      },
+      {
+        id: 16,
+        type: "mcq",
+        topic: "البصريات • العدسات وتكوين الصور",
+        marks: 1,
+        question: `وُضع جسم على بُعد ${M("d<sub>o</sub> = 30 cm")} أمام عدسة محدبة بعدها البؤري ${M("f = 10 cm")}. على أي بُعد تتكون الصورة الحقيقية؟`,
+        options: [
+          { key: "A", html: M("12 cm") },
+          { key: "B", html: M("15 cm") },
+          { key: "C", html: M("20 cm") },
+          { key: "D", html: M("30 cm") }
+        ],
+        answer: "B",
+        solution: `
+          من القانون العام للعدسات:
+          ${MB(`${FRAC("1", "f")} = ${FRAC("1", "d<sub>o</sub>")} + ${FRAC("1", "d<sub>i</sub>")} ⇒ ${FRAC("1", "d<sub>i</sub>")} = ${FRAC("1", "10")} - ${FRAC("1", "30")} = ${FRAC("2", "30")} = ${FRAC("1", "15")}`)}
+          إذن بُعد الصورة ${M("d<sub>i</sub> = 15 cm")}.
+        `
+      },
+      {
+        id: 17,
+        type: "mcq",
+        topic: "البصريات • تجربة الشق المزدوج ليونغ",
+        marks: 1,
+        question: `في تجربة الشق المزدوج ليونغ، استُخدم ضوء طوله الموجي ${M("λ = 6 × 10<sup>-7</sup> m")}، وكانت المسافة بين الشقين ${M("d = 0.3 mm = 3 × 10<sup>-4</sup> m")}، وبُعد الحائل ${M("L = 1.5 m")}. ما المسافة بين هدبتين مضيئتين متتاليتين ${M("Δy")}؟`,
+        options: [
+          { key: "A", html: M("1 mm") },
+          { key: "B", html: M("2 mm") },
+          { key: "C", html: M("3 mm") },
+          { key: "D", html: M("6 mm") }
+        ],
+        answer: "C",
+        solution: `
+          من قانون يونغ للتداخل:
+          ${MB(`Δy = ${FRAC("λ · L", "d")} = ${FRAC("6 × 10<sup>-7</sup> × 1.5", "3 × 10<sup>-4</sup>")} = 3 × 10<sup>-3</sup> m = 3 mm`)}
+        `
+      },
+      {
+        id: 18,
+        type: "essay",
+        topic: "سؤال مقالي قصير • الميكانيكا والجاذبية",
+        marks: 3,
+        question: `قمر صناعي يدور حول الأرض على ارتفاع ${M("h = 600 km")} فوق سطحها. إذا كان نصف قطر الأرض ${M("R = 6400 km")}، وكتلة الأرض ${M("M = 6 × 10<sup>24</sup> kg")}، وثابت الجذب العام ${M("G = 6.67 × 10<sup>-11</sup> N·m<sup>2</sup>/kg<sup>2</sup>")}. احسب السرعة المدارية ${M("v")} للقمر الصناعي بوحدة ${M("m/s")} مع توضيح خطوات الحل.`,
+        solution: `
+          <strong>خطوات الحل النموذجي وتوزيع الدرجات (3 درجات):</strong><br/>
+          1. حساب نصف قطر المدار بوحدة المتر (1 درجة):
+          ${MB("r = R + h = (6400 + 600) × 10<sup>3</sup> = 7 × 10<sup>6</sup> m")}
+          2. كتابة قانون السرعة المدارية للقمر الصناعي (1 درجة):
+          ${MB(`v = ${SQRT(FRAC("G · M", "r"))}`)}
+          3. التعويض والحساب النهائي (1 درجة):
+          ${MB(`v = ${SQRT(FRAC("6.67 × 10<sup>-11</sup> × 6 × 10<sup>24</sup>", "7 × 10<sup>6</sup>"))} = ${SQRT("5.717 × 10<sup>7</sup>")} ≈ 7561 m/s`)}
+        `
+      },
+      {
+        id: 19,
+        type: "essay",
+        topic: "سؤال مقالي قصير • الموجات والصوت",
+        marks: 3,
+        question: `تنتقل موجة جيبية عبر حبل بسرعة ${M("v = 24 m/s")} وتردد ${M("f = 6 Hz")}. احسب: (أ) الطول الموجي ${M("λ")}، (ب) الزمن الدوري ${M("T")}، (ج) إذا انتقلت الموجة إلى جزء أكثر سُمكاً من الحبل فانخفضت سرعتها إلى ${M("12 m/s")} مع ثبات التردد، فما الطول الموجي الجديد ${M("λ<sub>2</sub>")}؟`,
+        solution: `
+          <strong>خطوات الحل النموذجي وتوزيع الدرجات (3 درجات):</strong><br/>
+          (أ) الطول الموجي في الوسط الأول (1 درجة):
+          ${MB(`λ = ${FRAC("v", "f")} = ${FRAC("24", "6")} = 4 m`)}
+          (ب) الزمن الدوري (1 درجة):
+          ${MB(`T = ${FRAC("1", "f")} = ${FRAC("1", "6")} ≈ 0.167 s`)}
+          (ج) الطول الموجي الجديد عند ثبات التردد (1 درجة):
+          ${MB(`λ<sub>2</sub> = ${FRAC("v<sub>2</sub>", "f")} = ${FRAC("12", "6")} = 2 m`)}
+        `
+      },
+      {
+        id: 20,
+        type: "essay",
+        topic: "سؤال مقالي قصير • البصريات",
+        marks: 3,
+        question: `سقط شعاع ضوئي من الهواء ${M("(n<sub>1</sub> = 1)")} على سطح قطعة زجاج معامل انكسارها ${M("n<sub>2</sub> = 1.5")} بزاوية سقوط ${M("θ<sub>1</sub> = 30°")}. احسب زاوية الانكسار ${M("θ<sub>2</sub>")} في الزجاج، ثم احسب سرعة الضوء داخل الزجاج علماً بأن ${M("c = 3 × 10<sup>8</sup> m/s")}.`,
+        solution: `
+          <strong>خطوات الحل النموذجي وتوزيع الدرجات (3 درجات):</strong><br/>
+          1. تطبيق قانون سنل لحساب زاوية الانكسار (1.5 درجة):
+          ${MB("n<sub>1</sub> sin θ<sub>1</sub> = n<sub>2</sub> sin θ<sub>2</sub>")}
+          ${MB(`sin θ<sub>2</sub> = ${FRAC("1 × sin 30°", "1.5")} = ${FRAC("0.5", "1.5")} = ${FRAC("1", "3")} ≈ 0.333 ⇒ θ<sub>2</sub> ≈ 19.5°`)}
+          2. حساب سرعة الضوء داخل الزجاج (1.5 درجة):
+          ${MB(`v = ${FRAC("c", "n<sub>2</sub>")} = ${FRAC("3 × 10<sup>8</sup>", "1.5")} = 2 × 10<sup>8</sup> m/s`)}
+        `
+      }
+    ];
+
+    const TOTAL_MARKS = questions.reduce((sum, q) => sum + q.marks, 0);
+    let currentFilter = "all";
+    let timerSeconds = 90 * 60;
+    let timerInterval = null;
+
+    // Track checked questions so score updates accurately
+    const checkedState = {};
+
+    // ===== Live 12-Hour Latin Clock (No Date) =====
+    function updateLiveClock() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, "0");
+      const s = String(now.getSeconds()).padStart(2, "0");
+      const period = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      const hh = String(h).padStart(2, "0");
+      document.getElementById("liveClock").textContent = `${hh}:${m}:${s} ${period}`;
+    }
+
+    // ===== Exam Countdown Timer =====
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+          const secs = String(timerSeconds % 60).padStart(2, "0");
+          document.getElementById("examTimer").textContent = `${mins}:${secs}`;
+        } else {
+          clearInterval(timerInterval);
+          gradeAllExam();
+        }
+      }, 1000);
+    }
+
+    // ===== Render Questions =====
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      questions.forEach((q) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `card-q-${q.id}`;
+        card.dataset.type = q.type;
+
+        let bodyHtml = "";
+        if (q.type === "mcq") {
+          bodyHtml = `<div class="options-grid" id="opts-${q.id}">` +
+            q.options.map((opt) => `
+              <label class="option-label" id="lbl-${q.id}-${opt.key}">
+                <span class="option-left">
+                  <input type="radio" name="q-${q.id}" value="${opt.key}" onchange="updateStats()" />
+                  <span class="opt-key">${opt.key}</span>
+                  <span>${opt.html}</span>
+                </span>
+              </label>
+            `).join("") +
+          `</div>`;
+        } else {
+          bodyHtml = `
+            <textarea
+              class="essay-input"
+              id="essay-${q.id}"
+              placeholder="اكتب خطوات الحل أو الإجابة النهائية هنا..."
+              oninput="updateStats()"
+            ></textarea>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-number">السؤال ${q.id}</div>
+            <div class="q-badges">
+              <span class="badge badge-topic">${q.topic}</span>
+              <span class="badge badge-mark">${q.marks} ${q.marks === 1 ? "درجة" : "درجات"}</span>
+            </div>
+          </div>
+          <div class="q-text">${q.question}</div>
+          ${bodyHtml}
+          <div class="q-footer">
+            <button class="btn btn-check" onclick="checkSingleQuestion(${q.id})">تحقق من الإجابة</button>
+          </div>
+          <div class="feedback-box" id="feedback-${q.id}"></div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    // ===== Check Single Question (ALWAYS works even when unanswered) =====
+    function checkSingleQuestion(qId) {
+      const q = questions.find((item) => item.id === qId);
+      const feedback = document.getElementById(`feedback-${q.id}`);
+      if (!q || !feedback) return;
+
+      feedback.classList.add("show");
+
+      if (q.type === "mcq") {
+        // Clear previous highlights
+        q.options.forEach((opt) => {
+          const lbl = document.getElementById(`lbl-${q.id}-${opt.key}`);
+          lbl.classList.remove("correct-opt", "wrong-opt");
+        });
+
+        const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
+        const correctLbl = document.getElementById(`lbl-${q.id}-${q.answer}`);
+        if (correctLbl) correctLbl.classList.add("correct-opt");
+
+        if (!selected) {
+          checkedState[q.id] = 0;
+          feedback.innerHTML = `
+            <div class="feedback-status status-empty">⚠️ لم يتم اختيار إجابة — الإجابة الصحيحة هي (${q.answer})</div>
+            <div class="solution-title">خطوات الحل النموذجي:</div>
+            <div class="solution-text">${q.solution}</div>
+          `;
+        } else if (selected.value === q.answer) {
+          checkedState[q.id] = q.marks;
+          feedback.innerHTML = `
+            <div class="feedback-status status-correct">✅ إجابة صحيحة! أحسنت (+${q.marks} درجة)</div>
+            <div class="solution-title">خطوات الحل النموذجي:</div>
+            <div class="solution-text">${q.solution}</div>
+          `;
+        } else {
+          checkedState[q.id] = 0;
+          const wrongLbl = document.getElementById(`lbl-${q.id}-${selected.value}`);
+          if (wrongLbl) wrongLbl.classList.add("wrong-opt");
+          feedback.innerHTML = `
+            <div class="feedback-status status-wrong">❌ إجابة غير صحيحة — اختيارك (${selected.value})، والصحيح هو (${q.answer})</div>
+            <div class="solution-title">خطوات الحل النموذجي:</div>
+            <div class="solution-text">${q.solution}</div>
+          `;
+        }
+      } else {
+        const text = (document.getElementById(`essay-${q.id}`).value || "").trim();
+        if (!text) {
+          checkedState[q.id] = 0;
+          feedback.innerHTML = `
+            <div class="feedback-status status-empty">⚠️ لم يتم إدخال إجابة — راجع الحل النموذجي وتوزيع الدرجات أدناه</div>
+            <div class="solution-text">${q.solution}</div>
+          `;
+        } else {
+          // Award full mark for attempted self-assessed essay review
+          checkedState[q.id] = q.marks;
+          feedback.innerHTML = `
+            <div class="feedback-status status-correct">📝 تم استلام إجابتك — قارن خطواتك بالحل النموذجي التالي (+${q.marks} درجات تقييم ذاتي)</div>
+            <div class="solution-text">${q.solution}</div>
+          `;
+        }
+      }
+
+      updateStats();
+    }
+
+    // ===== Update Dashboard Stats =====
+    function updateStats() {
+      let answeredCount = 0;
+      questions.forEach((q) => {
+        if (q.type === "mcq") {
+          if (document.querySelector(`input[name="q-${q.id}"]:checked`)) answeredCount++;
+        } else {
+          const val = (document.getElementById(`essay-${q.id}`)?.value || "").trim();
+          if (val.length > 0) answeredCount++;
+        }
+      });
+
+      const currentScore = Object.values(checkedState).reduce((a, b) => a + b, 0);
+      document.getElementById("answeredStat").textContent = `${answeredCount} / ${questions.length}`;
+      document.getElementById("scoreStat").textContent = `${currentScore} / ${TOTAL_MARKS}`;
+    }
+
+    // ===== Filter Questions =====
+    function filterQuestions(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll(".btn-filter").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".question-card").forEach((card) => {
+        if (type === "all" || card.dataset.type === type) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    // ===== Grade Entire Exam =====
+    function gradeAllExam() {
+      questions.forEach((q) => checkSingleQuestion(q.id));
+
+      const score = Object.values(checkedState).reduce((a, b) => a + b, 0);
+      const percent = Math.round((score / TOTAL_MARKS) * 100);
+
+      let gradeText = "يحتاج إلى مراجعة";
+      if (percent >= 90) gradeText = "امتياز 🏆";
+      else if (percent >= 80) gradeText = "جيد جداً ⭐";
+      else if (percent >= 65) gradeText = "جيد 👍";
+      else if (percent >= 50) gradeText = "مقبول";
+
+      const resultBox = document.getElementById("finalResultBox");
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <h2>نتيجة الامتحان التفاعلي</h2>
+        <p style="color:#cbd5e1;">تم تصحيح جميع الأسئلة وكشف الحلول النموذجية الكاملة (بما في ذلك الأسئلة غير المجابة).</p>
+        <div class="result-metrics">
+          <div class="result-pill">الدرجة النهائية: <span style="color:#ffd700;" dir="ltr">${score} / ${TOTAL_MARKS}</span></div>
+          <div class="result-pill">النسبة المئوية: <span style="color:#ffd700;" dir="ltr">${percent}%</span></div>
+          <div class="result-pill">التقدير: <span style="color:#22c55e;">${gradeText}</span></div>
+        </div>
+      `;
+
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // ===== Reset Exam =====
+    function resetExam() {
+      Object.keys(checkedState).forEach((k) => delete checkedState[k]);
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll("textarea.essay-input").forEach((t) => (t.value = ""));
+      document.querySelectorAll(".option-label").forEach((l) => l.classList.remove("correct-opt", "wrong-opt"));
+      document.querySelectorAll(".feedback-box").forEach((f) => {
+        f.classList.remove("show");
+        f.innerHTML = "";
+      });
+      document.getElementById("finalResultBox").style.display = "none";
+
+      timerSeconds = 90 * 60;
+      startExamTimer();
+      updateStats();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ===== Init =====
+    window.onload = function () {
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+      renderQuestions();
+      startExamTimer();
+    };
+  </script>
+</body>
+</html>
+```
